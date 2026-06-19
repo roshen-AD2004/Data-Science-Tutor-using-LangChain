@@ -3,19 +3,11 @@ import gradio as gr
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain.chains import LLMChain
-from langchain.memory import ConversationBufferMemory
+from langchain.memory import ConversationSummaryMemory
 from langchain_core.prompts import PromptTemplate
 
 # Load environment variables
 load_dotenv()
-
-# -----------------------------
-# Memory
-# -----------------------------
-memory = ConversationBufferMemory(
-    memory_key="chat_history",
-    return_messages=False
-)
 
 # -----------------------------
 # LLM
@@ -24,6 +16,15 @@ llm = ChatGroq(
     model="llama-3.3-70b-versatile",
     temperature=0.3,
     api_key=os.getenv("GROQ_API_KEY")
+)
+
+# -----------------------------
+# Memory
+# -----------------------------
+memory = ConversationSummaryMemory(
+    llm=llm,
+    memory_key="chat_history",
+    return_messages=False
 )
 
 # -----------------------------
